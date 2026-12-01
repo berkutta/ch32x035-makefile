@@ -29,6 +29,7 @@ C_SOURCES := \
 	$(FIRMWARE_DIR)/system_ch32x035.c \
 	$(FIRMWARE_DIR)/display/graphic.c \
 	$(FIRMWARE_DIR)/display/oled.c \
+	$(FIRMWARE_DIR)/display/wirecube.c \
 	$(FIRMWARE_DIR)/hal/i2c.c \
 	$(SDK_DIR)/Core/core_riscv.c \
 	$(SDK_DIR)/Debug/debug.c \
@@ -76,7 +77,7 @@ ASFLAGS := $(ARCH_FLAGS) -x assembler-with-cpp \
 	-I$(WCH_PORT_DIR) \
 	-I$(WCH_PORT_DIR)/chip_specific_extensions/RV32I_PFIC_no_extensions
 LDFLAGS := $(ARCH_FLAGS) -T $(WCH_FREERTOS_DIR)/Ld/Link.ld -nostartfiles \
-	-Wl,--gc-sections,-Map=$(MAP) --specs=nano.specs --specs=nosys.specs
+	-Wl,--gc-sections,-Map=$(MAP) --specs=nano.specs --specs=nosys.specs -lm
 
 .PHONY: all clean flash info monitor
 
