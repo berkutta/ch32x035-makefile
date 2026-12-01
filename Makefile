@@ -27,10 +27,14 @@ MAP := $(BUILD_DIR)/$(PROJECT).map
 C_SOURCES := \
 	$(FIRMWARE_DIR)/main.c \
 	$(FIRMWARE_DIR)/system_ch32x035.c \
+	$(FIRMWARE_DIR)/display/graphic.c \
+	$(FIRMWARE_DIR)/display/oled.c \
+	$(FIRMWARE_DIR)/hal/i2c.c \
 	$(SDK_DIR)/Core/core_riscv.c \
 	$(SDK_DIR)/Debug/debug.c \
 	$(SDK_DIR)/Peripheral/src/ch32x035_dbgmcu.c \
 	$(SDK_DIR)/Peripheral/src/ch32x035_gpio.c \
+	$(SDK_DIR)/Peripheral/src/ch32x035_i2c.c \
 	$(SDK_DIR)/Peripheral/src/ch32x035_misc.c \
 	$(SDK_DIR)/Peripheral/src/ch32x035_rcc.c \
 	$(SDK_DIR)/Peripheral/src/ch32x035_usart.c \
