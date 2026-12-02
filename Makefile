@@ -8,6 +8,9 @@ OBJCOPY := $(TOOLCHAIN_ROOT)$(CROSS_COMPILE)objcopy
 SIZE := $(TOOLCHAIN_ROOT)$(CROSS_COMPILE)size
 
 WCHISP ?= wchisp
+OPENOCD_DIR ?=
+OPENOCD ?= $(OPENOCD_DIR)openocd
+OPENOCD_CFG ?= $(OPENOCD_DIR)wch-riscv.cfg
 PICOCOM ?= picocom
 SERIAL_PORT ?= /dev/ttyUSB0
 SERIAL_BAUD ?= 115200
@@ -79,7 +82,7 @@ ASFLAGS := $(ARCH_FLAGS) -x assembler-with-cpp \
 LDFLAGS := $(ARCH_FLAGS) -T $(WCH_FREERTOS_DIR)/Ld/Link.ld -nostartfiles \
 	-Wl,--gc-sections,-Map=$(MAP) --specs=nano.specs --specs=nosys.specs -lm
 
-.PHONY: all clean flash info monitor
+.PHONY: all clean flash flash-isp flash-openocd info monitor
 
 all: $(HEX) $(BIN)
 
@@ -103,6 +106,12 @@ $(BIN): $(ELF)
 
 flash: $(HEX)
 	$(WCHISP) flash $(HEX)
+
+flash-isp: $(HEX)
+	$(WCHISP) flash $<
+
+flash-openocd: $(ELF)
+	$(OPENOCD) -f $(OPENOCD_CFG) -c "program $< verify reset exit"
 
 info:
 	$(WCHISP) info
